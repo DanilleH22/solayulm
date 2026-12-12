@@ -2,9 +2,10 @@ import React from 'react';
 import { Container, Row, Col, Card } from "react-bootstrap";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router";
+import StillBecoming from "../../assets/images/still-becoming-cover.png";
 
 // 🔹 Reusable Card Component
-const ToolCard = ({ title, text, link, img }) => {
+const ToolCard = ({ title, text, link, img, benefits }) => {
   return (
     <Card className="h-100 shadow-sm text-center" style={{ backgroundColor: 'transparent', border: '1px solid #ddb0ffff'}}>
       
@@ -31,14 +32,12 @@ const ToolCard = ({ title, text, link, img }) => {
       </Card.Body>
 
       {/* Benefits */}
-      <Card.Body>
+      {/* <Card.Body>
         <h6 className="text-center" style={{ color: '#c8c894' }}>Benefits:</h6>
-        <ul className="small mb-0" style={{ listStyle: "none", padding: 0 }}>
-          <li>Supports the space</li>
-          <li>Enhances your environment</li>
-          <li>Curated for calm</li>
-        </ul>
-      </Card.Body>
+        <Card.Text className="small mb-0" style={{ listStyle: "none", padding: 0 }}>
+          // {benefits}
+        </Card.Text>
+      </Card.Body> */}
 
     </Card>
   );
@@ -60,6 +59,14 @@ const sections = [
         text: "Wake up peacefully with soft warm light.",
         img: "https://via.placeholder.com/300x200",
         link: "https://amzn.to/3P4nEOl"
+      },
+      {
+        title: "Still Becoming",
+        text: " A Companion for the Harder Days",
+        img: {StillBecoming},
+        link: "https://www.amazon.co.uk/dp/B0HR5MPV3F",
+        benefits: "Testing"
+
       }
     ]
   },
