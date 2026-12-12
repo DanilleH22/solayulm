@@ -30,6 +30,7 @@ import PrivacyPolicy from "./pages/homepage/PrivacyPolicy.jsx";
 import TermsOfService from "./pages/homepage/TermsOfService";
 import CookiePolicy from "./pages/homepage/CookiePolicy";
 import WellbeingDisclaimer from "./pages/homepage/WellbeingDisclaimer";
+import DriftLounge from "./pages/homepage/DriftLounge";
 
 import NavBar from "../src/components/NavBar.jsx";
 import Footer from "../src/components/Footer.jsx";
@@ -76,6 +77,7 @@ const AppContent = () => {
             <Route path="/terms-of-service" element={<TermsOfService />} />
             <Route path="/cookies" element={<CookiePolicy />} />
             <Route path="/wellbeing-disclaimer" element={<WellbeingDisclaimer />} />
+            <Route path="/drift-lounge" element={<DriftLounge />} />
 
             <Route path="*" element={<h1>Page not found!</h1>} />
           </Routes>
