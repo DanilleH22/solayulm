@@ -1,0 +1,391 @@
+
+.galaxyPage {
+  min-height: 100vh;
+  padding-bottom: 40px;
+  color: #f5f0ff;
+  font-family: "Orbitron", sans-serif;
+}
+
+.deckHeader {
+  padding: 55px 20px 35px;
+  text-align: center;
+}
+
+.deckTitle {
+  margin: 0 0 15px;
+  color: #ddb0ff;
+  font-family: "Saira Stencil One", sans-serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  letter-spacing: 2px;
+  text-shadow: 0 0 22px rgba(221, 176, 255, 0.28);
+}
+
+.deckSubtitle {
+  max-width: 650px;
+  margin: 0 auto;
+  color: #c8bfd9;
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+.deckContent {
+  width: min(1200px, 94%);
+  margin: 0 auto;
+}
+
+.controlPanel,
+.featurePanel {
+  border: 1px solid rgba(221, 176, 255, 0.22);
+  border-radius: 18px;
+  background: rgba(29, 20, 43, 0.76);
+  box-shadow: 0 0 25px rgba(125, 77, 165, 0.08);
+  backdrop-filter: blur(12px);
+}
+
+.controlPanel {
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.sectionTitle,
+.selectorTitle {
+  margin: 0 0 18px;
+  color: #ddb0ff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: center;
+  letter-spacing: 1px;
+}
+
+.collectionButtons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.toolButton,
+.videoButton,
+.customExitBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 11px 18px;
+  color: #f5f0ff;
+  font-family: "Orbitron", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  line-height: 1.5;
+  text-align: center;
+  background: linear-gradient(135deg, #302044, #493365);
+  border: 1px solid rgba(221, 176, 255, 0.6);
+  border-radius: 9px;
+  box-shadow: 0 0 15px rgba(181, 140, 217, 0.1);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.toolButton {
+  flex: 1 1 180px;
+  max-width: 260px;
+}
+
+.toolButton:hover,
+.videoButton:hover,
+.customExitBtn:hover {
+  color: #fff;
+  background: linear-gradient(135deg, #493365, #624582);
+  border-color: #ddb0ff;
+  box-shadow: 0 0 22px rgba(221, 176, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+.toolButton:focus-visible,
+.videoButton:focus-visible,
+.customExitBtn:focus-visible {
+  outline: 2px solid #ddb0ff;
+  outline-offset: 3px;
+}
+
+.selectedButton,
+.selectedVideoButton {
+  color: #fff;
+  background: linear-gradient(135deg, #79549c, #9b75bd);
+  border-color: #e4c6ff;
+  box-shadow: 0 0 18px rgba(221, 176, 255, 0.22);
+}
+
+.featurePanel {
+  margin-top: 24px;
+  padding: 28px;
+  color: #eee6fa;
+}
+
+.featureHeading {
+  margin-bottom: 22px;
+  text-align: center;
+}
+
+.featureTitle {
+  margin: 0 0 12px;
+  color: #ddb0ff;
+  font-family: "Saira Stencil One", sans-serif;
+  font-size: clamp(1.2rem, 3vw, 1.6rem);
+}
+
+.featureText {
+  max-width: 720px;
+  margin: 0 auto;
+  color: #cfc4df;
+  font-size: 0.85rem;
+  line-height: 1.8;
+}
+
+/* MAIN SCREEN LEFT / BUTTONS RIGHT */
+
+.viewingLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 245px;
+  gap: 18px;
+  align-items: stretch;
+}
+
+.viewingScreen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  min-height: 340px;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #100b1b;
+  border: 1px solid rgba(221, 176, 255, 0.35);
+  border-radius: 16px;
+  box-shadow: 0 0 30px rgba(125, 77, 165, 0.12);
+}
+
+.deckVideo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: 680px;
+  object-fit: contain;
+  background: #080611;
+}
+
+.emptyScreen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 340px;
+  padding: 35px;
+  text-align: center;
+  background:
+    radial-gradient(
+      ellipse at 50% 45%,
+      rgba(126, 82, 171, 0.2),
+      transparent 65%
+    ),
+    #100b1b;
+}
+
+.screenEyebrow,
+.nowPlayingLabel,
+.selectorPlaceholder span {
+  color: #b99bd7;
+  font-size: 0.65rem;
+  letter-spacing: 2px;
+}
+
+.emptyScreen h3 {
+  margin: 16px 0 10px;
+  color: #ddb0ff;
+  font-family: "Saira Stencil One", sans-serif;
+  font-size: clamp(1.05rem, 2.5vw, 1.5rem);
+}
+
+.emptyScreen p {
+  max-width: 520px;
+  margin: 0;
+  color: #c8bfd9;
+  font-size: 0.8rem;
+  line-height: 1.8;
+}
+
+/* RIGHT-HAND SELECTION PANEL */
+
+.viewSelector {
+  min-width: 0;
+  padding: 20px 16px;
+  background: rgba(12, 8, 22, 0.55);
+  border: 1px solid rgba(221, 176, 255, 0.25);
+  border-radius: 14px;
+}
+
+.selectorTitle {
+  margin-bottom: 18px;
+  font-size: 0.82rem;
+}
+
+.videoButtons {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.videoButton {
+  width: 100%;
+  min-height: 48px;
+  justify-content: flex-start;
+  padding: 12px 14px;
+}
+
+.videoButton svg {
+  width: 18px;
+  color: #ddb0ff;
+}
+
+.selectedVideoButton svg {
+  color: #fff;
+}
+
+.selectorPlaceholder {
+  padding: 18px 10px;
+  text-align: center;
+  background: rgba(221, 176, 255, 0.045);
+  border: 1px dashed rgba(221, 176, 255, 0.2);
+  border-radius: 10px;
+}
+
+.selectorPlaceholder p {
+  margin: 10px 0 0;
+  color: #c8bfd9;
+  font-size: 0.73rem;
+  line-height: 1.7;
+}
+
+.nowPlaying {
+  margin-top: 22px;
+  padding-top: 17px;
+  border-top: 1px solid rgba(221, 176, 255, 0.17);
+  text-align: center;
+}
+
+.nowPlayingLabel {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.58rem;
+}
+
+.nowPlaying strong {
+  display: block;
+  color: #f5f0ff;
+  font-size: 0.82rem;
+}
+
+.nowPlaying p {
+  margin: 7px 0 0;
+  color: #bdb0ce;
+  font-size: 0.7rem;
+  line-height: 1.6;
+}
+
+.exitSection {
+  padding: 35px 15px 10px;
+  text-align: center;
+}
+
+.customExitBtn {
+  min-width: 190px;
+  padding: 11px 28px;
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+  .deckHeader {
+    padding: 38px 18px 25px;
+  }
+
+  .deckContent {
+    width: 94%;
+  }
+
+  .controlPanel {
+    padding: 16px;
+  }
+
+  .toolButton {
+    flex: 1 1 100%;
+    max-width: none;
+    padding: 11px 12px;
+    font-size: 0.72rem;
+  }
+
+  .featurePanel {
+    padding: 20px 14px;
+  }
+
+  .viewingLayout {
+    grid-template-columns: minmax(0, 1fr) 190px;
+    gap: 12px;
+  }
+
+  .viewingScreen,
+  .emptyScreen {
+    min-height: 250px;
+  }
+
+  .viewSelector {
+    padding: 16px 11px;
+  }
+
+  .videoButton {
+    padding: 11px 9px;
+    font-size: 0.68rem;
+  }
+
+  .customExitBtn {
+    width: min(100%, 260px);
+  }
+}
+
+@media (max-width: 560px) {
+  .viewingLayout {
+    grid-template-columns: 1fr;
+  }
+
+  .viewingScreen,
+  .emptyScreen {
+    min-height: 210px;
+  }
+
+  .viewSelector {
+    padding: 17px 14px;
+  }
+
+  .videoButtons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .videoButton {
+    justify-content: center;
+    min-width: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toolButton,
+  .videoButton,
+  .customExitBtn {
+    transition: none;
+  }
+}
