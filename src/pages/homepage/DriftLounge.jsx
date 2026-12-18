@@ -14,8 +14,6 @@ import { Helmet } from "react-helmet-async";
 
 import styles from "../../styles/DriftLounge.module.css";
 import IncomingTransmission from "../../components/IncomingTransmission.jsx";
-import hailuoVideo from "../../assets/videos/hailuolabs-_test_video.mp4";
-import yulmPodcast from "../../assets/videos/Yulm_podcast.mp4";
 import cosmicCreatures from "../../assets/videos/quietCartoons/cosmic_Creatures.mp4";
 import pilot from "../../assets/videos/SolayulmUniverse/Pilot_Episode_full.mp4";
 import episode2 from "../../assets/videos/SolayulmUniverse/Episode_2_Full_video.mp4";
