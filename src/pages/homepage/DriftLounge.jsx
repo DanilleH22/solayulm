@@ -14,14 +14,20 @@ import { Helmet } from "react-helmet-async";
 
 import styles from "../../styles/DriftLounge.module.css";
 import IncomingTransmission from "../../components/IncomingTransmission.jsx";
-import cosmicCreatures from "../../assets/videos/quietCartoons/cosmic_Creatures.mp4";
-import pilot from "../../assets/videos/SolayulmUniverse/Pilot_Episode_full.mp4";
-import episode2 from "../../assets/videos/SolayulmUniverse/Episode_2_Full_video.mp4";
-import episode3 from "../../assets/videos/SolayulmUniverse/Episode_3_Full_Video.mp4";
-import episode4 from "../../assets/videos/SolayulmUniverse/Episode_4_Full_Video.mp4";
-import episode5 from "../../assets/videos/SolayulmUniverse/Episode_5_Full_Video.mp4";
-import teaWorld from "../../assets/videos/quietCartoons/Teaworld_Full.mp4";
 
+// Local videos are ignored by Git. Hosted files use the same folder layout.
+const localVideos = import.meta.glob("../../assets/videos/*/*.mp4", {
+  eager: true,
+  query: "?url",
+  import: "default",
+});
+const videoBase = import.meta.env.VITE_VIDEO_BASE_URL?.trim().replace(/\/+$/, "");
+
+function videoUrl(path) {
+  return videoBase
+    ? `${videoBase}/${path}`
+    : localVideos[`../../assets/videos/${path}`] ?? null;
+}
 
 const collections = {
   QuietCartoons: {
@@ -31,98 +37,98 @@ const collections = {
         id: "cosmicCartoons",
         name: "Cosmic Cartoons",
         icon: faCrow,
-        src: cosmicCreatures,
+        src: videoUrl("solayulm-media/solayulm-universe/cosmic_Creatures.mp4"),
         description: "A quiet journey through the trees.",
       },
       {
         id: "TeaCup",
         name: "TeaCup World",
         icon: faMugHot,
-        src: teaWorld,
+        src: videoUrl("solayulm-media/solayulm-universe/Teaworld_Full.mp4"),
         description: "Drift beneath the surface.",
       },
-      {
-        id: "wind",
-        name: "wind",
-        icon: faWind,
-        src: hailuoVideo,
-        description: "Find a little space among the mountains.",
-      },
-      {
-        id: "sunset",
-        name: "sunset",
-        icon: faFire,
-        src: yulmPodcast,
-        description: "Settle into a quieter moment.",
-      },
+      // {
+      //   id: "wind",
+      //   name: "wind",
+      //   icon: faWind,
+      //   src: "/videos/hailuolabs-_test_video.mp4",
+      //   description: "Find a little space among the mountains.",
+      // },
+      // {
+      //   id: "sunset",
+      //   name: "sunset",
+      //   icon: faFire,
+      //   src: "/videos/Yulm_podcast.mp4",
+      //   description: "Settle into a quieter moment.",
+      // },
     ],
   },
-  OtherWorlds: {
-    label: "Other Worlds",
-    description: "Take a quiet visual journey through places beyond the everyday.",
-    videos: [
-      {
-        id: "forest",
-        name: "Forest",
-        icon: faLeaf,
-        src: "/videos/gemini_sol_docu.mp4",
-        description: "A quiet journey through the trees.",
-      },
-      {
-        id: "ocean",
-        name: "Ocean",
-        icon: faWater,
-        src: "/videos/hailuolabs-_test_video.mp4",
-        description: "Drift beneath the surface.",
-      },
-      {
-        id: "mountain",
-        name: "Mountain",
-        icon: faWind,
-        src: "/videos/openart_test_video.mp4",
-        description: "Find a little space among the mountains.",
-      },
-      {
-        id: "fireplace",
-        name: "Fireplace",
-        icon: faFire,
-        src: "/videos/Yulm_podcast.mp4",
-        description: "Settle into a quieter moment.",
-      },
-    ],
-  },
-  LittleMoments: {
-    label: "Little Moments",
-    description: "Small, peaceful scenes to pause with.",
-    videos: [{
-        id: "talking",
-        name: "talking",
-        icon: faLeaf,
-        src: "/videos/gemini_sol_docu.mp4",
-        description: "A quiet journey through the trees.",
-      },
-      {
-        id: "earth",
-        name: "earth",
-        icon: faWater,
-        src: "/videos/hailuolabs-_test_video.mp4",
-        description: "Drift beneath the surface.",
-      },
-      {
-        id: "happiness",
-        name: "happiness",
-        icon: faWind,
-        src: "/videos/openart_test_video.mp4",
-        description: "Find a little space among the mountains.",
-      },
-      {
-        id: "silence",
-        name: "silence",
-        icon: faFire,
-        src: "/videos/Yulm_podcast.mp4",
-        description: "Settle into a quieter moment.",
-      },],
-  },
+  // OtherWorlds: {
+  //   label: "Other Worlds",
+  //   description: "Take a quiet visual journey through places beyond the everyday.",
+  //   videos: [
+  //     {
+  //       id: "forest",
+  //       name: "Forest",
+  //       icon: faLeaf,
+  //       src: "/videos/gemini_sol_docu.mp4",
+  //       description: "A quiet journey through the trees.",
+  //     },
+  //     {
+  //       id: "ocean",
+  //       name: "Ocean",
+  //       icon: faWater,
+  //       src: "/videos/hailuolabs-_test_video.mp4",
+  //       description: "Drift beneath the surface.",
+  //     },
+  //     {
+  //       id: "mountain",
+  //       name: "Mountain",
+  //       icon: faWind,
+  //       src: "/videos/openart_test_video.mp4",
+  //       description: "Find a little space among the mountains.",
+  //     },
+  //     {
+  //       id: "fireplace",
+  //       name: "Fireplace",
+  //       icon: faFire,
+  //       src: "/videos/Yulm_podcast.mp4",
+  //       description: "Settle into a quieter moment.",
+  //     },
+  //   ],
+  // },
+  // LittleMoments: {
+  //   label: "Little Moments",
+  //   description: "Small, peaceful scenes to pause with.",
+  //   videos: [{
+  //       id: "talking",
+  //       name: "talking",
+  //       icon: faLeaf,
+  //       src: "/videos/gemini_sol_docu.mp4",
+  //       description: "A quiet journey through the trees.",
+  //     },
+  //     {
+  //       id: "earth",
+  //       name: "earth",
+  //       icon: faWater,
+  //       src: "/videos/hailuolabs-_test_video.mp4",
+  //       description: "Drift beneath the surface.",
+  //     },
+  //     {
+  //       id: "happiness",
+  //       name: "happiness",
+  //       icon: faWind,
+  //       src: "/videos/openart_test_video.mp4",
+  //       description: "Find a little space among the mountains.",
+  //     },
+  //     {
+  //       id: "silence",
+  //       name: "silence",
+  //       icon: faFire,
+  //       src: "/videos/Yulm_podcast.mp4",
+  //       description: "Settle into a quieter moment.",
+  //     },],
+  // },
   SolayulmUniverse: {
     label: "Solayulm Universe",
     description: "Sol, Yulm and Nomi episodes",
@@ -130,42 +136,49 @@ const collections = {
         id: "pilot",
         name: "Episode 1",
         icon: faLeaf,
-        src: pilot,
+        src: videoUrl("solayulm-media/solayulm-universe/Pilot_Episode_full.mp4"),
         description: "A quiet journey through the trees.",
       },
       {
         id: "episode2",
         name: "Episode 2",
         icon: faWater,
-        src: episode2,
+        src: videoUrl("solayulm-media/solayulm-universe/Episode_2_Full_video.mp4"),
         description: "Drift beneath the surface.",
       },
       {
         id: "episode3",
         name: "Episode 3",
         icon: faWind,
-        src: episode3,
+        src: videoUrl("solayulm-media/solayulm-universe/Episode_3_Full_Video.mp4"),
         description: "Find a little space among the mountains.",
       },
       {
         id: "episode4",
         name: "Episode 4",
         icon: faFire,
-        src: episode4,
+        src: videoUrl("solayulm-media/solayulm-universe/Episode_4_Full_Video.mp4"),
         description: "Settle into a quieter moment.",
       },
       {
         id: "episode5",
         name: "Episode 5",
         icon: faFire,
-        src: episode5,
+        src: videoUrl("solayulm-media/solayulm-universe/Episode_5_Full_Video.mp4"),
         description: "Settle into a quieter moment.",
       },
       {
         id: "episode6",
         name: "Episode 6",
         icon: faFire,
-        src: episode4,
+        src: videoUrl("solayulm-media/solayulm-universe/Episode_6_Temp_Full_Movie.mp4"),
+        description: "Settle into a quieter moment.",
+      },
+      {
+        id: "episode7",
+        name: "Episode 7",
+        icon: faFire,
+        src: videoUrl("solayulm-media/solayulm-universe/Episode_7_Temp_Full.mp4"),
         description: "Settle into a quieter moment.",
       },
     ],}
@@ -253,7 +266,7 @@ const DriftLounge = () => {
             <div className={styles.viewingLayout}>
 
               <div className={styles.viewingScreen}>
-                {selectedVideo ? (
+                {selectedVideo?.src ? (
                   <video
                     key={selectedVideo.src}
                     className={styles.deckVideo}
